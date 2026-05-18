@@ -3,6 +3,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.template import loader
 from .models import Flavour, Type, Order, Customer, Ordered_Donuts
 from .forms import CustomerForm, Ordered_DonutsFormSet, TYPES, FLAVOURS
+from .models import User
+from .forms import RegisterUserForm
 
 # Create your views here.
 
@@ -74,5 +76,21 @@ def contact(request):
     return HttpResponse(template.render())
 
 def login(request):
-    template = loader.get_template('login_register.html')
+    template = loader.get_template('login.html')
     return HttpResponse(template.render())
+
+def register_user(request):
+    if request.method=="POST":
+        customerForm = CustomerForm(request.POST)
+        newUserForm = RegisterUserForm(request.POST)
+        if customerForm.is_valid() and newUserForm.is_valid(): 
+            customer = customerForm.save()  # Save customer to SQLite database
+            customerID = get_object_or_404(Customer, id = customer.pk)
+            newUser = newUserForm.save(commit=False)
+            newUser.custID = customerID
+            newUserForm.save() # Save user to SQLite database 
+            return redirect('login')
+    else: #if method == GET
+        customerForm = CustomerForm()
+        newUserForm = RegisterUserForm()
+    return render(request, 'register.html', {'customer_form': customerForm, 'new_user_form': newUserForm})

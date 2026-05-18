@@ -28,3 +28,12 @@ class OrderAdmin(admin.ModelAdmin):
 admin.site.register(Customer, CustomerAdmin)
 admin.site.register(Order, OrderAdmin)
 admin.site.register(Ordered_Donuts, Ordered_DonutsAdmin)
+
+
+# Register new user
+from .models import User
+
+class UserAdmin(admin.ModelAdmin):
+    list_display = ("id","username","password","custID")
+
+admin.site.register(User, UserAdmin)

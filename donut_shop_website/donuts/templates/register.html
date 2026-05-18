@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Donut Shop - Register New User
+{% endblock %}
+
+{% block content %}
+
+<h1>Register New User</h1>
+<form method="post"> 
+    {% csrf_token %}
+    {{ customer_form.as_p }}
+    <hr>
+    {% csrf_token %}
+    {{ new_user_form.as_p }}
+    <br>
+    <input class="buttons submit" type="submit" value="Register Account">
+</form>
+
+{% endblock %}

@@ -31,7 +31,7 @@ class Customer(models.Model):
 class User(models.Model):
     username = models.CharField(unique=True,validators=[MinLengthValidator(8)],max_length=15)
     password = models.CharField(validators=[MinLengthValidator(8)],max_length=15)
-    custID = models.ForeignKey(Customer, on_delete=models.CASCADE)
+    custID = models.ForeignKey(Customer, default='0', on_delete=models.CASCADE)
     def __str__(self):
         return self.username
 
