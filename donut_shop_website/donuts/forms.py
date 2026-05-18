@@ -1,5 +1,5 @@
 from django import forms
-from django.forms import modelformset_factory
+from django.forms import ValidationError, modelformset_factory
 from .models import Customer, Ordered_Donuts
 from .models import Flavour, Type, Order
 from phonenumber_field.formfields import PhoneNumberField
@@ -39,3 +39,23 @@ class Ordered_DonutsForm(forms.ModelForm):
         return obj.name
 
 Ordered_DonutsFormSet = modelformset_factory(Ordered_Donuts, form=Ordered_DonutsForm, extra=1)
+
+# Register new user
+from .models import User
+
+class RegisterUserForm(forms.ModelForm):
+    rePassword = forms.CharField(label="Re-enter password:", required=True, widget=forms.PasswordInput())
+    class Meta:
+        model = User
+        fields = ['username', 'password']
+        widgets = {
+            'username': forms.TextInput(attrs={'required':'True'}),
+            'password': forms.PasswordInput(attrs={'required':'True'})
+        }
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get('password')
+        rePassword = cleaned_data.get('rePassword')
+        if rePassword != password: # raise error if rePassword NOT equal to password
+            raise ValidationError("Re-entered password does not match the password.")
+        return cleaned_data
