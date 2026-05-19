@@ -59,3 +59,22 @@ class RegisterUserForm(forms.ModelForm):
         if rePassword != password: # raise error if rePassword NOT equal to password
             raise ValidationError("Re-entered password does not match the password.")
         return cleaned_data
+    
+# Login user
+class LoginUserForm(forms.Form):
+    username = forms.CharField(widget=forms.TextInput(attrs={'required':'True'}) )
+    password = forms.CharField(widget=forms.PasswordInput(attrs={'required':'True'}))
+    
+    def clean(self):
+        cleaned_data = super().clean()
+        self.username = cleaned_data.get('username')
+        self.password = cleaned_data.get('password')
+        #see if user exists and password correct
+        users = User.objects.filter(username=self.username)
+        userExists = users.exists()
+        if userExists==False: # raise error if user does NOT EXIST
+            raise ValidationError("Username does not exist.")
+        passwordCorrect = bool(users.first().password == self.password)
+        if userExists==True and passwordCorrect==False: # raise error if USER EXISTS but PASSWORD INCORRECT
+            raise ValidationError("Password is incorrect.")
+        return cleaned_data

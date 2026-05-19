@@ -4,7 +4,7 @@ from django.template import loader
 from .models import Flavour, Type, Order, Customer, Ordered_Donuts
 from .forms import CustomerForm, Ordered_DonutsFormSet, TYPES, FLAVOURS
 from .models import User
-from .forms import RegisterUserForm
+from .forms import RegisterUserForm, LoginUserForm
 
 # Create your views here.
 
@@ -76,8 +76,13 @@ def contact(request):
     return HttpResponse(template.render())
 
 def login(request):
-    template = loader.get_template('login.html')
-    return HttpResponse(template.render())
+    if request.method=="POST":
+        loginForm = LoginUserForm(request.POST)
+        if loginForm.is_valid(): 
+            return redirect('/') # Log into your account
+    else: #if method == GET
+        loginForm = LoginUserForm()
+    return render(request, 'login.html', {'login_form': loginForm})
 
 def register_user(request):
     if request.method=="POST":
