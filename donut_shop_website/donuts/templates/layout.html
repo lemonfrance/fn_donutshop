@@ -13,15 +13,31 @@
     <header>
     <div>
     <a id="logo" href="/">sugarplanet</a>
-    <p>Hello, myname!</p>
+    {% if user.is_authenticated %}
+        <p>Hello, {{ user.username }}!</p>
+    {% else %}
+        <p>Hello, dear customer!</p>
+    {% endif %}
     </div>
 
     <nav>
-        <a href="/">Home</a>
+        {% if user.is_authenticated %}
+            <a href="/accounts/dashboard/">Home</a>
+        {% else %}
+            <a href="/">Home</a>
+        {% endif %}
         <a href="/donuts">Donuts</a>
         <a href="/order">Order</a>
         <a href="/contact">Contact</a>
-        <a href="/login" id="sign_in" href="">Login</a>
+
+        {% if user.is_authenticated %}
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <input type="submit" id="sign_in" value="Log Out">
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}" id="sign_in">Login</a>
+        {% endif %}
     </nav>
     </header>
 
