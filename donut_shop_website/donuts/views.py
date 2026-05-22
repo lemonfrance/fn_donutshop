@@ -3,8 +3,6 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.template import loader
 from .models import Flavour, Type, Order, Customer, Ordered_Donuts
 from .forms import CustomerForm, Ordered_DonutsFormSet, TYPES, FLAVOURS
-from .models import User
-from .forms import RegisterUserForm, LoginUserForm
 
 # Create your views here.
 
@@ -35,13 +33,23 @@ def details(request, id):
 
 def order(request):
     if request.method=="POST":
-        customerForm = CustomerForm(request.POST)
+        customer_is_valid = False
+        if request.user.is_authenticated:
+            # get user's customer id
+            user = request.user
+            customer = user.customer_id 
+            customer_is_valid = request.user.is_authenticated
+        else:
+            # get customer input
+            customerForm = CustomerForm(request.POST)
+            customer_is_valid = customerForm.is_valid()
         order = Order()
         odFormset = Ordered_DonutsFormSet(request.POST,prefix='orderedDonuts',queryset=Ordered_Donuts.objects.none())
 
         # VALID customer
-        if customerForm.is_valid() and odFormset.is_valid(): 
-            customer = customerForm.save()  # Save customer to SQLite database
+        if customer_is_valid and odFormset.is_valid(): 
+            if not request.user.is_authenticated:
+                customer = customerForm.save()  # Save customer to SQLite database
             customerID = get_object_or_404(Customer, id = customer.pk)
 
             # VALID order
@@ -74,28 +82,3 @@ def order_success(request):
 def contact(request):
     template = loader.get_template('contact.html')
     return HttpResponse(template.render())
-
-def login(request):
-    if request.method=="POST":
-        loginForm = LoginUserForm(request.POST)
-        if loginForm.is_valid(): 
-            return redirect('/') # Log into your account
-    else: #if method == GET
-        loginForm = LoginUserForm()
-    return render(request, 'login.html', {'login_form': loginForm})
-
-def register_user(request):
-    if request.method=="POST":
-        customerForm = CustomerForm(request.POST)
-        newUserForm = RegisterUserForm(request.POST)
-        if customerForm.is_valid() and newUserForm.is_valid(): 
-            customer = customerForm.save()  # Save customer to SQLite database
-            customerID = get_object_or_404(Customer, id = customer.pk)
-            newUser = newUserForm.save(commit=False)
-            newUser.custID = customerID
-            newUserForm.save() # Save user to SQLite database 
-            return redirect('login')
-    else: #if method == GET
-        customerForm = CustomerForm()
-        newUserForm = RegisterUserForm()
-    return render(request, 'register.html', {'customer_form': customerForm, 'new_user_form': newUserForm})

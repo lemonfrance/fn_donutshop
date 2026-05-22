@@ -1,6 +1,5 @@
 from django.db import models
 from phonenumber_field.modelfields import PhoneNumberField
-from django.core.validators import MinLengthValidator
 
 # Create your models here.
 
@@ -27,13 +26,6 @@ class Customer(models.Model):
     email = models.EmailField()
     def __str__(self):
         return f"{self.firstName} {self.lastName}"
-
-class User(models.Model):
-    username = models.CharField(unique=True,validators=[MinLengthValidator(8)],max_length=15)
-    password = models.CharField(validators=[MinLengthValidator(8)],max_length=15)
-    custID = models.ForeignKey(Customer, default='0', on_delete=models.CASCADE)
-    def __str__(self):
-        return self.username
 
 class Order(models.Model):
     custID = models.ForeignKey(Customer, on_delete=models.CASCADE)

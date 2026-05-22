@@ -8,7 +8,9 @@
 *.pot
 *.pyc
 __pycache__
-# Not ignoring "db.sqlite3" and "media" for the meantime, since this is just a small project and the donut types & flavours are stored here.
+
+db.sqlite3
+# Not ignoring "media" for the meantime, since this is just a small project and the images for donut types & flavours are stored here.
 
 # Environments 
 .env 

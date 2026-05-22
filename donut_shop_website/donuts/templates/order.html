@@ -8,8 +8,10 @@ Donut Shop - Order
 <h1>Order</h1>
 
 <form id="order_form" method="POST">
-    {% csrf_token %}
-    {{ customer_form.as_p }}
+    {% if user.is_authenticated == False %}
+        {% csrf_token %}
+        {{ customer_form.as_p }}
+    {% endif %}
 
     {% load static %}
     <script src="{% static 'cart.js' %}"></script>

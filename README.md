@@ -13,4 +13,7 @@ To make the website work:
 5. Make migrations to the database:
 ```python3 manage.py makemigrations donuts```
 ```python3 manage.py migrate```
+6. Load initial data into database.
+```python3 manage.py loaddata types```
+```python3 manage.py loaddata flavours```
 6. Run the server: ```python3 manage.py runserver```. Visit http://127.0.0.1:8000/ on your browser.

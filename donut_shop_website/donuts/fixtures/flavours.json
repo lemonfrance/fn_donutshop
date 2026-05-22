@@ -1,0 +1,38 @@
+[
+  {
+    "model": "donuts.flavour",
+    "pk": 1,
+    "fields": {
+      "name": "Vanilla",
+      "description": "Sugar glaze infused with vanilla goodness.",
+      "image": "krispy-kreme-original-glazed-side_9.png"
+    }
+  },
+  {
+    "model": "donuts.flavour",
+    "pk": 2,
+    "fields": {
+      "name": "Chocolate",
+      "description": "Rich, decadent chocolate glaze with authentic cocoa flavour.",
+      "image": "Chocolate-Iced-Glazed.jpg"
+    }
+  },
+  {
+    "model": "donuts.flavour",
+    "pk": 3,
+    "fields": {
+      "name": "Chocolate Hazelnut",
+      "description": "Chocolate and hazelnut glaze topped with diced hazelnuts",
+      "image": "krispy-kreme-choc-hazelnut-side_1.png"
+    }
+  },
+  {
+    "model": "donuts.flavour",
+    "pk": 4,
+    "fields": {
+      "name": "Strawberry Sprinkles",
+      "description": "Sweet and tangy strawberry glaze topped with colourful sprinkles.",
+      "image": "krispy-kreme-strawberry-sprinkles-side_2.png"
+    }
+  }
+]

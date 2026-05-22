@@ -1,0 +1,32 @@
+[
+  {
+    "model": "donuts.type",
+    "pk": 1,
+    "fields": {
+      "name": "Yeast Donut",
+      "description": "Light, chewy, and fluffy. Bread-like in texture.",
+      "price": "5.00",
+      "image": "yeast-doughnuts-14.jpg"
+    }
+  },
+  {
+    "model": "donuts.type",
+    "pk": 2,
+    "fields": {
+      "name": "Cake Donut",
+      "description": "Dense, tender, and a crispy exterior. Cake-like in texture",
+      "price": "3.00",
+      "image": "glazed-cake-donuts-hero.jpg"
+    }
+  },
+  {
+    "model": "donuts.type",
+    "pk": 3,
+    "fields": {
+      "name": "Munchkin",
+      "description": "Small, bite-sized version of the yeast donuts.",
+      "price": "1.00",
+      "image": "Homemade-Donut-Holes-feat.jpg"
+    }
+  }
+]
