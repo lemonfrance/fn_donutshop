@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Donut Shop - Order
+{% endblock %}
+
+{% block content %}
+
+<h1>
+    <a class="back_button" href="/accounts/dashboard">&lt;</a> 
+    Order Invoice: {{orderDate}}
+</h1>
+
+<table>
+    <tr>
+        <th>Type</th>
+        <th>Flavour</th>
+        <th>Quantity</th>
+        <th>Price (Type*Quantity)</th>
+    </tr>
+    {% for oi in orderedItems %}
+        <tr>
+            <td>{{oi.typeID}} (${{oi.typeID.price}})</td>
+            <td>{{oi.flavorID}}</td>
+            <td>{{oi.quantity}}x</td>
+            <td>${{oi.item_price}}</td>
+        </tr>
+    {% endfor %}
+    <tr>
+        <td>-</td>
+        <td><strong>TOTAL:</strong></td>
+        <td><strong>{{totalQty}}x</strong></td>
+        <td><strong>${{totalPrice}}</strong></td>
+    </tr>
+</table>
+
+
+{% endblock %}

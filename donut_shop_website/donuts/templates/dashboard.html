@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Donut Shop - Dashboard
+{% endblock %}
+
+{% block content %}
+<h1>Welcome, 
+    {% if user.is_authenticated %}
+    {{ user.username }}!
+    {% endif %}
+</h1>
+
+<h2>Order Log:</h2>
+<ol>
+    {% for obj in orders %}
+        <li><a href="invoice/{{obj.id}}/{{obj.date}}">{{ obj.date }}</a></li>
+    {% empty %}
+        <li>You have not ordered anything yet.</li>
+    {% endfor %}
+</ol>
+
+<br>
+<a class="buttons misc" href="/order">Order Now!</a>
+{% endblock %}
