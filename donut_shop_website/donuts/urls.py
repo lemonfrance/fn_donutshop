@@ -1,11 +1,16 @@
 from django.urls import path
 from . import views
+from rest_framework import routers
+
+router = routers.DefaultRouter()
+router.register(r'donuts', views.DonutsViewset)
 
 urlpatterns =[
-    path('contact/',views.contact,name='contact'),
-    path('order/',views.order,name='order'),
-    path('order/success',views.order_success,name='order_success'),
-    path('donuts/',views.donuts,name='donuts'),
-    path('donuts/details/<int:id>',views.details,name='details'),
-    path('',views.index,name='index')
+    path('', views.HomeView.as_view()),
+    path('donuts/details/<int:pk>/', views.DonutsViewset.as_view({'get':'retrieve'})),
+    path('order/', views.OrderView.as_view()),
+    path('order_success', views.OrderSuccessView.as_view()),
+    path('contact', views.ContactView.as_view())
 ]
+
+urlpatterns = urlpatterns + router.urls
