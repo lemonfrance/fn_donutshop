@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% load rest_framework %}
 
 {% block title %}
 Donut Shop - Register New User
@@ -6,13 +7,11 @@ Donut Shop - Register New User
 
 {% block content %}
 
-<h1>Register New User</h1>
+<h1> <a class="back_button" href="{% url 'login' %}">&lt;</a>
+    Register New User</h1>
 <form method="post"> 
     {% csrf_token %}
-    {{ customer_form.as_p }}
-    <hr>
-    {% csrf_token %}
-    {{ new_user_form.as_p }}
+    {% render_form serializer %}
     <br>
     <input class="buttons submit" type="submit" value="Register Account">
 </form>
