@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% load rest_framework %} 
 
 {% block title %}
 Donut Shop - Order
@@ -7,25 +8,21 @@ Donut Shop - Order
 {% block content %}
 <h1>Order</h1>
 
-<form id="order_form" method="POST">
-    {% if user.is_authenticated == False %}
-        {% csrf_token %}
-        {{ customer_form.as_p }}
-    {% endif %}
-
+<form id="order_form" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
     {% load static %}
     <script src="{% static 'cart.js' %}"></script>
-
+    <input type="hidden" id="id_orderedDonuts-TOTAL_FORMS" value="1" required>
+    {% if user.is_anonymous %}
+        {% render_form customer_form %}
+    {% endif %}
     <div id="donut_cart"> 
         <h3>Donut Cart:</h3> 
-        {{orderedDonuts_formset.management_form}}
-        {% for od in orderedDonuts_formset %}
-            <div class="cartItems">
-                {% csrf_token %}
-                <button class='delItemBtn' onclick='delFromCart(this)'> X </button>
-                {{ od.as_p }}
-            </div>
-        {% endfor %}
+        <div class="cartItems">
+            <input type="hidden" id="orderedDonuts-0">
+            <button class='delItemBtn' onclick='delFromCart(this)'> X </button>
+            {% render_form orderedDonuts_formset %}
+        </div>
     </div>
 
     <div id="donut_adder">
