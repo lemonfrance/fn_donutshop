@@ -33,10 +33,8 @@ admin.site.register(Ordered_Donuts, Ordered_DonutsAdmin)
 # Register new user with auth
 from django.contrib.auth.admin import UserAdmin
 from accounts.models import CustomUser
-from accounts.forms import CustomUserCreationForm
 
 class CustomUserAdmin(UserAdmin):
-    add_form = CustomUserCreationForm
     model = CustomUser
     list_display = ["username","customer_id","password"]
     search_fields = ["username"]

@@ -11,9 +11,11 @@ To make the website work:
 ```python3 -m pip install -r requirements.txt```
 4. Navigate to the folder "./fn_donutshop/donut_shop_website".
 5. Make migrations to the database:
-```python3 manage.py makemigrations donuts```
+```python3 manage.py makemigrations```
 ```python3 manage.py migrate```
 6. Load initial data into database.
 ```python3 manage.py loaddata types```
 ```python3 manage.py loaddata flavours```
-6. Run the server: ```python3 manage.py runserver```. Visit http://127.0.0.1:8000/ on your browser.
+7. Collect static files.
+```python3 manage.py collectstatic```
+8. Run the server: ```python3 manage.py runserver```. Visit http://127.0.0.1:8000/ on your browser.

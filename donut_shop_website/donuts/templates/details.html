@@ -6,9 +6,9 @@ Donut Shop - Donut Details
 
 {% block content %}
 
-<h1><a class="back_button" href="/donuts">&lt;</a> {{rqFlavour.name}}</h1>
+<h1><a class="back_button" href="/donuts">&lt;</a> {{name}}</h1>
 
-<img id="details_img" src="{{ rqFlavour.image.url }}">
-<p>{{rqFlavour.description}}</p>
+<img id="details_img" src="{{ image }}">
+<p>{{description}}</p>
 
 {% endblock %}

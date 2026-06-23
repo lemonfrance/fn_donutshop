@@ -8,29 +8,32 @@ Donut Shop - Order
 
 <h1>
     <a class="back_button" href="/accounts/dashboard">&lt;</a> 
-    Order Invoice: {{orderDate}}
+    Order Invoice: 
 </h1>
+
+<p>Order Number: #{{order.id}} <br>
+    Date Ordered: {{order.date}}</p>
 
 <table>
     <tr>
         <th>Type</th>
         <th>Flavour</th>
         <th>Quantity</th>
-        <th>Price (Type*Quantity)</th>
+        <th>Subtotal Price</th>
     </tr>
-    {% for oi in orderedItems %}
+    {% for oi in items %}
         <tr>
-            <td>{{oi.typeID}} (${{oi.typeID.price}})</td>
-            <td>{{oi.flavorID}}</td>
+            <td>{{oi.typeID.name}} (${{oi.typeID.price}})</td>
+            <td>{{oi.flavorID.name}}</td>
             <td>{{oi.quantity}}x</td>
             <td>${{oi.item_price}}</td>
         </tr>
     {% endfor %}
     <tr>
-        <td>-</td>
-        <td><strong>TOTAL:</strong></td>
-        <td><strong>{{totalQty}}x</strong></td>
-        <td><strong>${{totalPrice}}</strong></td>
+        <td></td>
+        <td><h3>TOTAL:</h3></td>
+        <td><h3>{{totalQty}}x</h3></td>
+        <td><h3>${{totalPrice}}</h3></td>
     </tr>
 </table>
 

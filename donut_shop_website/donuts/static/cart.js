@@ -1,5 +1,9 @@
 function delFromCart(e) {
+  var totalItems = document.getElementById("id_orderedDonuts-TOTAL_FORMS");
+  var itemCount = parseInt(totalItems.value);
+  totalItems.value = itemCount - 1;
   e.closest('div').remove();
+
 }
 
 function addToCart() {
