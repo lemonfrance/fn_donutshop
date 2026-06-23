@@ -14,7 +14,7 @@ Donut Shop - Dashboard
 <h2>Order Log:</h2>
 <ol>
     {% for obj in orders %}
-        <li><a href="invoice/{{obj.id}}/{{obj.date}}">{{ obj.date }}</a></li>
+        <li><a href="{{obj.id}}">Order #{{ obj.id }}: {{ obj.date }}</a></li>
     {% empty %}
         <li>You have not ordered anything yet.</li>
     {% endfor %}
